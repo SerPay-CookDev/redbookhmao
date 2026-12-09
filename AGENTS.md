@@ -22,4 +22,5 @@
 - Каждая страница раздела имеет `<main data-section="...">` (animals, plants, fungi, maps, about, contacts, mammals, birds, fishes, insects).
 - Таблица `content` ещё НЕ создана → страницы пока показывают статический контент (фолбэк). Когда таблица появится, строки автоматически заменят статику.
 - Схема таблицы: `id uuid pk, section text, block_type text ('title'|'heading'|'paragraph'|'info'|'list'|'table'|'cards'|'meta'), title text, text text, image text, sort_order int`.
+- Готовый SQL (таблица + RLS + пример данных): `supabase/schema.sql`.
 - `list` — строки через `\n`; `table` и `cards` — JSON-массивы.
