@@ -2,10 +2,8 @@
    AUTH.JS — Регистрация и вход (email + пароль)
    ------------------------------------------------------------
    Работает в двух режимах:
-   1) Режим ЗАГЛУШКИ (по умолчанию) — Supabase не настроен,
-      данные пользователей временно хранятся в localStorage.
-   2) Реальный режим — когда в supabase-config.js указаны
-      настоящие ключи, используется Supabase Auth.
+   1) Реальный режим (configured: true) — Supabase Auth.
+   2) Режим заглушки — данные временно в localStorage.
    ============================================================ */
 
 (function () {
@@ -13,33 +11,21 @@
 
   var cfg = window.SUPABASE_CONFIG || { url: "", anonKey: "", configured: false };
 
-  // Имя ключа localStorage для хранения пользователей в режиме заглушки
-  var USERS_KEY = "krasnaya_kniga_users";
   var SESSION_KEY = "krasnaya_kniga_session";
-
-  // --- Вспомогательные функции ------------------------------------
+  var _client = null;
+  var _initialized = false;
 
   function isConfigured() {
-    return !!cfg.configured && cfg.url.indexOf("your-project") === -1;
+    return !!cfg.configured && cfg.url.indexOf("your-project") === -1 && !!cfg.anonKey;
   }
 
   function getSupabase() {
+    if (_client) return _client;
     if (!window.supabase) {
       throw new Error("Supabase client не загружен. Подключите CDN-скрипт.");
     }
-    return window.supabase.createClient(cfg.url, cfg.anonKey);
-  }
-
-  function getStoredUsers() {
-    try {
-      return JSON.parse(localStorage.getItem(USERS_KEY)) || {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function saveStoredUsers(users) {
-    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    _client = window.supabase.createClient(cfg.url, cfg.anonKey);
+    return _client;
   }
 
   function getSession() {
@@ -63,7 +49,6 @@
   }
 
   function validatePassword(pass) {
-    // Минимум 6 символов
     return typeof pass === "string" && pass.length >= 6;
   }
 
@@ -74,13 +59,47 @@
     el.style.display = "block";
   }
 
-  // --- Публичное API ------------------------------------------------
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, function (m) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+    });
+  }
 
+  // --- Инициализация: привязка к Supabase Auth (реальный режим) ---
+  function initReal() {
+    if (_initialized || !isConfigured()) return;
+    _initialized = true;
+
+    var sb;
+    try {
+      sb = getSupabase();
+    } catch (e) {
+      return;
+    }
+
+    // Синхронизируем локальную сессию со статусом Supabase
+    sb.auth.getSession().then(function (res) {
+      if (res.data && res.data.session && res.data.session.user) {
+        setSession({ email: res.data.session.user.email, id: res.data.session.user.id });
+      } else {
+        setSession(null);
+      }
+      window.Auth.notifyListeners();
+    }).catch(function () {});
+
+    // Подписка на изменения статуса входа
+    sb.auth.onAuthStateChange(function (event, session) {
+      if (session && session.user) {
+        setSession({ email: session.user.email, id: session.user.id });
+      } else {
+        setSession(null);
+      }
+      window.Auth.notifyListeners();
+    });
+  }
+
+  // --- Публичное API ---
   window.Auth = {
-    /**
-     * Регистрация нового пользователя (email + пароль).
-     * Возвращает Promise. При успехе — объект { user }.
-     */
     register: function (email, password) {
       return new Promise(function (resolve, reject) {
         email = (email || "").trim().toLowerCase();
@@ -93,7 +112,6 @@
         }
 
         if (isConfigured()) {
-          // --- Реальный Supabase ---
           getSupabase()
             .auth.signUp({ email: email, password: password })
             .then(function (res) {
@@ -102,22 +120,19 @@
             })
             .catch(reject);
         } else {
-          // --- Режим заглушки (localStorage) ---
-          var users = getStoredUsers();
+          // --- Режим заглушки ---
+          var users = JSON.parse(localStorage.getItem("krasnaya_kniga_users")) || {};
           if (users[email]) {
             return reject(new Error("Пользователь с таким email уже зарегистрирован."));
           }
           users[email] = { email: email, password: password, createdAt: new Date().toISOString() };
-          saveStoredUsers(users);
+          localStorage.setItem("krasnaya_kniga_users", JSON.stringify(users));
           setSession({ email: email, loggedInAt: new Date().toISOString() });
           resolve({ user: { email: email } });
         }
       });
     },
 
-    /**
-     * Вход по email и паролю.
-     */
     login: function (email, password) {
       return new Promise(function (resolve, reject) {
         email = (email || "").trim().toLowerCase();
@@ -135,7 +150,7 @@
             })
             .catch(reject);
         } else {
-          var users = getStoredUsers();
+          var users = JSON.parse(localStorage.getItem("krasnaya_kniga_users")) || {};
           var u = users[email];
           if (!u || u.password !== password) {
             return reject(new Error("Неверный email или пароль."));
@@ -146,9 +161,6 @@
       });
     },
 
-    /**
-     * Выход из аккаунта.
-     */
     logout: function () {
       if (isConfigured()) {
         try {
@@ -159,24 +171,12 @@
       window.Auth.notifyListeners();
     },
 
-    /**
-     * Текущий пользователь (или null).
-     */
     getCurrentUser: function () {
       var s = getSession();
       if (s && s.email) return { email: s.email };
       return null;
     },
 
-    /**
-     * Проверка: зарегистрирован ли уже email (только в режиме заглушки).
-     */
-    isRegistered: function (email) {
-      email = (email || "").trim().toLowerCase();
-      return !!getStoredUsers()[email];
-    },
-
-    // --- Простые подписки на изменение статуса входа ---
     _listeners: [],
     onAuthChange: function (fn) {
       window.Auth._listeners.push(fn);
@@ -188,9 +188,6 @@
       });
     },
 
-    /**
-     * Обновляет UI входа/выхода в виджете.
-     */
     initWidget: function () {
       var widget = document.getElementById("auth-widget");
       if (!widget) return;
@@ -219,14 +216,12 @@
     }
   };
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, function (m) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-    });
-  }
-
-  // Автоматически инициализируем виджет при загрузке страницы
+  // Автоматическая инициализация
   document.addEventListener("DOMContentLoaded", function () {
+    initReal();
     window.Auth.initWidget();
+    window.Auth.onAuthChange(function () {
+      window.Auth.initWidget();
+    });
   });
 })();

@@ -1,19 +1,16 @@
 /* ============================================================
-   SUPABASE — КОНФИГУРАЦИЯ
+   SUPABASE — КОНФИГУРАЦИЯ (реальные ключи)
    ------------------------------------------------------------
-   Здесь хранятся ключи для подключения к Supabase.
-   Сейчас стоят ЗАГЛУШКИ. Когда получите реальные ключи —
-   замените значения ниже (и в js/auth.js).
+   Подключено к реальному проекту Supabase.
    ============================================================ */
 
 window.SUPABASE_CONFIG = {
-  // URL вашего проекта Supabase (например: https://xyzcompany.supabase.co)
-  url: "https://your-project.supabase.co",
+  // URL проекта Supabase
+  url: "https://cwhkfqvkpqtpjdvlimze.supabase.co",
 
-  // Публичный anon-ключ
-  anonKey: "your-anon-key",
+  // Публичный ключ (publishable / anon)
+  anonKey: "sb_publishable_T9Y5OVOvBSY5QlijUZxIsg_LT0nqjpu",
 
-  // Флаг: настроена ли интеграция. Пока false — работаем в режиме
-  // заглушки (данные временно хранятся в localStorage браузера).
-  configured: false
+  // Интеграция включена
+  configured: true
 };
