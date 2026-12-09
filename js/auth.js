@@ -116,7 +116,9 @@
             .auth.signUp({ email: email, password: password })
             .then(function (res) {
               if (res.error) return reject(res.error);
-              resolve({ user: res.data.user });
+              // hasSession=false → в проекте включено подтверждение email,
+              // пользователь ещё не авторизован (ждёт подтверждения).
+              resolve({ user: res.data.user, hasSession: !!(res.data && res.data.session) });
             })
             .catch(reject);
         } else {

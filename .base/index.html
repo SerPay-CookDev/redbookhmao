@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная — Красная книга ХМАО — Югры</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<!-- Анимированный фон с листьями -->
+<div class="animated-background">
+    <div class="leaf leaf1"></div>
+    <div class="leaf leaf2"></div>
+    <div class="leaf leaf3"></div>
+    <div class="leaf leaf4"></div>
+    <div class="leaf leaf5"></div>
+</div>
+
+<header class="main_header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">Красная книга ХМАО — Югры</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="left_column">
+        <div class="sidebar-block">
+            <div class="sidebar-title">Навигация</div>
+            <ul class="menu">
+                <li><a href="index.html" class="menu-link active">🏠 Главная</a></li>
+                <li><a href="block/animals/animals.html" class="menu-link">Животные</a></li>
+                <li><a href="block/plants/plants.html" class="menu-link">Растения</a></li>
+                <li><a href="block/fungi/fungi.html" class="menu-link">Грибы</a></li>
+                <li><a href="block/maps/maps.html" class="menu-link">Карты ареалов</a></li>
+                <li><a href="block/about/about.html" class="menu-link">О книге</a></li>
+                <li><a href="block/contacts/contacts.html" class="menu-link">Контакты</a></li>
+                <li><a href="auth.html" class="menu-link">🔐 Вход / Регистрация</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-block">
+            <div class="sidebar-title">Разделы</div>
+            <ul class="menu">
+                <li><a href="block/mammals/mammals.html" class="menu-link">Млекопитающие</a></li>
+                <li><a href="block/birds/birds.html" class="menu-link">Птицы</a></li>
+                <li><a href="block/fishes/fishes.html" class="menu-link">Рыбы</a></li>
+                <li><a href="block/insects/insects.html" class="menu-link">Насекомые</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="center_column">
+        <section class="content_main">
+
+            <h1 class="main-text">ХМАО — Югра</h1>
+            <h2 class="main-text2">Красная книга Ханты-Мансийского автономного округа</h2>
+
+            <div class="slide">
+                <div class="slide-text">
+                    <p>
+                        <strong>Красная книга ХМАО — Югры</strong> — это официальный реестр редких видов,
+                        обитающих в регионе. Издание содержит сведения о признаках,
+                        экологии и мерах охраны животных, растений и грибов.
+                    </p>
+                    <p>
+                        Сайт создан для того, чтобы каждый мог узнать о хрупком мире природы Югры 
+                        и о том, как важно сохранять биологическое разнообразие.
+                    </p>
+                </div>
+                <div class="slide-image">
+                    <img src="https://khanty-yasang.ru/sites/default/files/styles/large/public/images/7ec9aadbfc40dd554d5625e52d7db4ec.jpg?itok=dnXlOjma"
+                         alt="Красная книга ХМАО — Югры">
+                </div>
+            </div>
+
+            <!-- БЛОК: ЦИФРЫ И ФАКТЫ -->
+            <div class="facts-grid">
+                <div class="fact-card">
+                    <div class="fact-number">294</div>
+                    <div class="fact-text">Вида в книге</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">2024</div>
+                    <div class="fact-text">Год издания</div>
+                </div>
+                <div class="fact-card">
+                    <div class="fact-number">2</div>
+                    <div class="fact-text">Заповедника</div>
+                </div>
+            </div>
+
+            <!-- БЛОК: КАТЕГОРИИ -->
+            <h2 class="content-h2">Что вы найдете на сайте</h2>
+            <div class="cards-grid">
+                <a href="block/animals/animals.html" class="category-card">
+                    <div class="category-icon">🐾</div>
+                    <h3>Животные</h3>
+                    <p>Млекопитающие, птицы, рыбы и насекомые.</p>
+                </a>
+                <a href="block/plants/plants.html" class="category-card">
+                    <div class="category-icon">🌿</div>
+                    <h3>Растения</h3>
+                    <p>Редкие сосудистые растения и мхи.</p>
+                </a>
+                <a href="block/fungi/fungi.html" class="category-card">
+                    <div class="category-icon">🍄</div>
+                    <h3>Грибы</h3>
+                    <p>Грибы и лишайники под охраной.</p>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- ПРАВАЯ КОЛОНКА: ВХОД + ИНТЕРЕСНЫЕ ФАКТЫ -->
+    <aside class="right_column">
+        <div class="sidebar-block info-widget">
+            <div class="sidebar-title">🔐 Аккаунт</div>
+            <div id="auth-widget"></div>
+        </div>
+        <div class="sidebar-block info-widget">
+            <div class="sidebar-title">💡 Это интересно</div>
+            <div class="widget-content">
+                <p><strong>Западносибирский бобр</strong> — символ заповедника «Малая Сосьва». Благодаря охране его численность удалось восстановить!</p>
+                <hr>
+                <p><strong>Краснозобая казарка</strong> — редкая птица, которая гнездится только в России. В ХМАО она находится под угрозой исчезновения.</p>
+                <hr>
+                <p><strong>Сибирский осётр</strong> — древняя рыба, которая может жить более 50 лет и достигать веса в 100 кг.</p>
+            </div>
+        </div>
+    </aside>
+
+</div>
+
+<footer class="footer">© Красная книга ХМАО — Югры</footer>
+
+<!-- Supabase CDN (используется, когда настроены реальные ключи) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Конфиг Supabase (заглушки) -->
+<script src="js/supabase-config.js"></script>
+<!-- Модуль авторизации -->
+<script src="js/auth.js"></script>
+</body>
+</html>

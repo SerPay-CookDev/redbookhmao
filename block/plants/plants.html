@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Растения — Красная книга ХМАО — Югры</title>
-    <link rel="stylesheet" href="plants.css">
+    <link rel="stylesheet" href="../plants/plants.css">
 </head>
 <body>
 
 <header class="main_header">
     <div class="header-inner">
-        <a href="../../index.html" class="logo">Красная книга ХМАО — Югры</a>
+        <a href="../index.html" class="logo">Красная книга ХМАО — Югры</a>
     </div>
 </header>
 
@@ -20,14 +20,14 @@
         <div class="sidebar-block">
             <div class="sidebar-title">Навигация</div>
             <ul class="menu">
-                <li><a href="../../index.html" class="menu-link">🏠 Главная</a></li>
-                <li><a href="../animals/animals.html" class="menu-link">Животные</a></li>
-                <li><a href="plants.html" class="menu-link active">Растения</a></li>
+                <li><a href="../index.html" class="menu-link">🏠 Главная</a></li>
+                <li><a href="plants.html" class="menu-link">Растения</a></li>
                 <li><a href="../fungi/fungi.html" class="menu-link">Грибы</a></li>
                 <li><a href="../maps/maps.html" class="menu-link">Карты ареалов</a></li>
                 <li><a href="../about/about.html" class="menu-link">О книге</a></li>
                 <li><a href="../contacts/contacts.html" class="menu-link">Контакты</a></li>
-                <li><a href="../../auth.html" class="menu-link">🔐 Вход / Регистрация</a></li>
+                <li><a href="../../admin.html" class="menu-link">🔧 Админка</a></li>
+                <li><a href="../auth.html" class="menu-link">🔐 Вход / Регистрация</a></li>
             </ul>
         </div>
         <div class="sidebar-block">
@@ -43,82 +43,35 @@
 
     <main class="center_column" data-section="plants">
         <section class="content_main">
-
             <div class="breadcrumb">
-                <a href="../../index.html">Главная</a> → Растения
+                <a href="../index.html">Главная</a> → Растения
             </div>
-
             <h1>Растения</h1>
-
             <div class="info-box">
-                🌿 В этом разделе собраны сведения о редких и исчезающих видах
-                растений и грибов Ханты-Мансийского автономного округа — Югры,
-                включённых в региональную Красную книгу.
+                🌲 В Красной книге Ханты-Мансийского автономного округа — Югры представлены редкие и исчезающие виды растений.
             </div>
-
             <p>
-                Флора ХМАО — Югры насчитывает более тысячи видов сосудистых растений, 
-                а также множество мхов и лишайников. Суровый климат и заболоченность 
-                территории создают уникальные условия для произрастания видов, 
-                многие из которых находятся на границе своего ареала.
+                Здесь собраны очерки растений, занесенных в Красную книгу региона. Каждый вид описан с указанием 
+                своего статуса охраны, распространения и основных угроз.
             </p>
-            <p>
-                В Красную книгу округа включены растения, численность которых 
-                сокращается из-за хозяйственной деятельности человека, разработки 
-                месторождений и изменения климата.
-            </p>
-
-            <h2 class="content-h2">Группы растений</h2>
+            <h2 class="content-h2">Ключевые виды</h2>
             <ul class="wiki-list">
-                <li><strong>Сосудистые растения</strong> — цветковые, папоротники, хвощи.</li>
-                <li><strong>Мохообразные</strong> — мхи и печёночники, играющие важную роль в болотных экосистемах.</li>
-                <li><strong>Лишайники</strong> — индикаторы чистоты воздуха.</li>
-                <li><strong>Водоросли</strong> — редкие виды в водоёмах округа.</li>
+                <li><strong>Красноцветник малых листьев</strong> — редкий цветник, занесенный в Красную книгу ХМАО.</li>
+                <li><strong>Береза кавказская</strong> — вид с ограниченным распространением в południе региона.</li>
+                <li><strong>Лиственница сибирская</strong> — важный лесообразующий вид, требующий охраны.</li>
             </ul>
-
-            <h2 class="content-h2">Примеры охраняемых видов</h2>
-            <table class="wiki-table">
-                <thead>
-                    <tr><th>Вид</th><th>Группа</th><th>Статус</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>Венерин башмачок пятнистый</td><td>Орхидеи</td><td>3 — редкие</td></tr>
-                    <tr><td>Лилия кудреватая (саранка)</td><td>Лилейные</td><td>2 — сокращающиеся</td></tr>
-                    <tr><td>Кувшинка четырёхгранная</td><td>Водные</td><td>3 — редкие</td></tr>
-                    <tr><td>Родиола розовая (золотой корень)</td><td>Толстянковые</td><td>1 — под угрозой</td></tr>
-                    <tr><td>Сфагнум болотный</td><td>Мхи</td><td>3 — редкие</td></tr>
-                    <tr><td>Лобария легочная</td><td>Лишайники</td><td>2 — сокращающиеся</td></tr>
-                </tbody>
-            </table>
-
-            <h2 class="content-h2">Лимитирующие факторы</h2>
-            <ul class="wiki-list">
-                <li><strong>Хозяйственное освоение</strong> — вырубка лесов, осушение болот, распашка земель.</li>
-                <li><strong>Промышленные выбросы</strong> — загрязнение воздуха и почвы.</li>
-                <li><strong>Сбор растений</strong> — неконтролируемый сбор красивоцветущих и лекарственных видов.</li>
-                <li><strong>Пожары</strong> — уничтожение лесных и болотных экосистем.</li>
-            </ul>
-
-            <h2 class="content-h2">Меры охраны</h2>
-            <ul class="wiki-list">
-                <li>Организация ботанических заказников и памятников природы.</li>
-                <li>Мониторинг популяций редких видов.</li>
-                <li>Запрет сбора видов, занесённых в Красную книгу.</li>
-                <li>Экологическое просвещение и информирование населения.</li>
-            </ul>
-
+            <h2 class="content-h2">Статус охраны</h2>
             <p class="page-meta">
                 Последнее обновление: ноябрь 2026 · Источник: Красная книга ХМАО — Югры
             </p>
-
         </section>
     </main>
 
 </div>
 
 <footer class="footer">© Красная книга ХМАО — Югры</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../../js/supabase-config.js"></script>
-<script src="../../js/content.js"></script>
+
+<script src="../js/supabase-config.js"></script>
+<script src="../js/content.js"></script>
 </body>
 </html>

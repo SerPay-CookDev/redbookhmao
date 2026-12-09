@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админка — Красная книга ХМАО — Югры</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- Анимированный фон с листьями -->
+<div class="animated-background">
+    <div class="leaf leaf1"></div>
+    <div class="leaf leaf2"></div>
+    <div class="leaf leaf3"></div>
+    <div class="leaf leaf4"></div>
+    <div class="leaf leaf5"></div>
+</div>
+
+<header class="main_header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">Красная книга ХМАО — Югры</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="left_column">
+        <div class="sidebar-block">
+            <div class="sidebar-title">Навигация</div>
+            <ul class="menu">
+                <li><a href="index.html" class="menu-link">🏠 Главная</a></li>
+                <li><a href="block/animals/animals.html" class="menu-link">Животные</a></li>
+                <li><a href="block/plants/plants.html" class="menu-link">Растения</a></li>
+                <li><a href="block/fungi/fungi.html" class="menu-link">Грибы</a></li>
+                <li><a href="block/maps/maps.html" class="menu-link">Карты ареалов</a></li>
+                <li><a href="block/about/about.html" class="menu-link">О книге</a></li>
+                <li><a href="block/contacts/contacts.html" class="menu-link">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-block">
+            <div class="sidebar-title">Разделы</div>
+            <ul class="menu">
+                <li><a href="block/mammals/mammals.html" class="menu-link">Млекопитающие</a></li>
+                <li><a href="block/birds/birds.html" class="menu-link">Птицы</a></li>
+                <li><a href="block/fishes/fishes.html" class="menu-link">Рыбы</a></li>
+                <li><a href="block/insects/insects.html" class="menu-link">Насекомые</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="center_column">
+        <section class="content_main">
+
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a> → Админка
+            </div>
+
+            <h1>Админка контента</h1>
+
+            <p class="auth-note" id="auth-note">
+                ⚙️ Интеграция с Supabase настроена: <span id="supabase-status"></span>
+            </p>
+
+            <div class="admin-panel">
+
+                <!-- Выбор раздела -->
+                <div class="admin-section">
+                    <div class="admin-section-header">
+                        <span>Раздел:</span>
+                        <select id="section-select" on="change: loadSectionContent">
+                            <option value="animals">Животные</option>
+                            <option value="plants">Растения</option>
+                            <option value="fungi">Грибы</option>
+                            <option value="maps">Карты ареалов</option>
+                            <option value="about">О книге</option>
+                            <option value="contacts">Контакты</option>
+                            <option value="mammals">Млекопитающие</option>
+                            <option value="birds">Птицы</option>
+                            <option value="fishes">Рыбы</option>
+                            <option value="insects">Насекомые</option>
+                        </select>
+                    </div>
+                    <div id="section-name" class="admin-section-subheader"></div>
+                </div>
+
+                <!-- Список блоков контента -->
+                <div class="admin-section">
+                    <div class="admin-section-header">
+                        <span>Блоки контента (сортировка):</span>
+                    </div>
+                    <div id="content-list" class="admin-content-list">
+                        <!-- Загружается JS -->
+                    </div>
+                </div>
+
+                <!-- Добавление / редактирование блока -->
+                <div class="admin-section">
+                    <div class="admin-section-header">
+                        <span>Добавить / редактировать блок</span>
+                    </div>
+                    <form id="content-form" class="admin-form">
+                        <input type="hidden" id="form-block-id">
+                        <input type="hidden" id="form-section">
+
+                        <div class="admin-form-group">
+                            <label for="form-block-type">Тип блока</label>
+                            <select id="form-block-type" on="change: toggleFormFields">
+                                <option value="title">Заголовок (title)</option>
+                                <option value="heading">Подзаголовок (heading)</option>
+                                <option value="paragraph">Абзац (paragraph)</option>
+                                <option value="info">Info-box (info)</option>
+                                <option value="list">Список (list)</option>
+                                <option value="table">Таблица (table)</option>
+                                <option value="cards">Карточки (cards)</option>
+                                <option value="meta">Мета (meta)</option>
+                            </select>
+                        </div>
+
+                        <div id="form-title-row" class="admin-form-row">
+                            <label for="form-title">Заголовок</label>
+                            <input type="text" id="form-title" placeholder="Например: «Введение»">
+                        </div>
+
+                        <div id="form-text-row" class="admin-form-row">
+                            <label for="form-text">Текст</label>
+                            <textarea id="form-text" rows="3" placeholder="Введите контент…"></textarea>
+                        </div>
+
+                        <div id="form-image-row" class="admin-form-row">
+                            <label for="form-image">URL изображения (необязательно)</label>
+                            <input type="text" id="form-image" placeholder="https://example.com/image.jpg">
+                        </div>
+
+                        <div id="form-sort-row" class="admin-form-row">
+                            <label for="form-sort">Порядок сортировки</label>
+                            <input type="number" id="form-sort" value="0" min="0">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Сохранить блок</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearForm()">Очистить</button>
+                    </form>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <aside class="right_column">
+        <div class="sidebar-block info-widget">
+            <div class="sidebar-title">💡 Советы</div>
+            <div class="widget-content">
+                <p>Используйте типы блоков для структурирования контента:</p>
+                <ul>
+                    <li><strong>title</strong> — главный заголовок раздела</li>
+                    <li><strong>heading</strong> — подзаголовки внутри страницы</li>
+                    <li><strong>paragraph</strong> — обычный текст</li>
+                    <li><strong>info</strong> — выделенные блоки с важной информацией</li>
+                    <li><strong>list</strong> — списки (разделяйте строки через Enter)</li>
+                    <li><strong>table</strong> — таблицы (JSON: [[col1,col2],[col1,col2]])</li>
+                    <li><strong>cards</strong> — карточки с иконками (JSON: [{"icon":"🌿","title":"Название","text":"Описание"}])</li>
+                    <li><strong>meta</strong> — служебная информация (подписи)</li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+</div>
+
+<footer class="footer">© Красная книга ХМАО — Югры</footer>
+
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Конфиг Supabase -->
+<script src="js/supabase-config.js"></script>
+<!-- Модуль авторизации -->
+<script src="js/auth.js"></script>
+<!-- Модуль работы с контентом -->
+<script src="js/content.js"></script>
+<!-- Стили админки -->
+<script src="js/admin.js"></script>
+
+</body>
+</html>

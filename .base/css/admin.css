@@ -1,0 +1,37 @@
+/* ============================================================
+   ADMIN PANEL — СТИЛИ
+   ------------------------------------------------------------
+   Минимальный стиль, вписывающийся в дизайн сайта.
+   ------------------------------------------------------------ */
+
+/* Фон и заголовок */
+.animated-background { display:none; } /* скрываем лишнее на админке */
+
+/* Контейнер админки */
+.admin-panel { max-width: 900px; margin: 2rem auto; padding: 1rem; }
+.admin-panel h1 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+/* Формы */
+.admin-form .admin-form-group { margin-bottom: 0.8rem; }
+.admin-form label { display: block; margin-bottom: 0.3rem; font-size: 0.9rem; }
+.admin-form input, .admin-form select, .admin-form textarea { width: 100%; padding: 0.4rem; font-size: 0.9rem; box-sizing: border-box; }
+.admin-form .admin-form-row { display: flex; flex-direction: column; gap: 0.4rem; }
+.admin-form .admin-form-row .admin-label { width: 40%; }
+.admin-form .admin-form-row input { width: 60%; }
+
+/* Список блоков */
+.admin-content-list { margin-top: 1rem; }
+.admin-block-row { display: flex; align-items: center; gap: 1rem; padding: 0.5rem; border: 1px solid #ddd; margin-bottom: 0.5rem; border-radius: 4px; }
+.admin-block-row .admin-block-sort { width: 20px; font-family: monospace; color: #666; }
+.admin-block-row .admin-block-type { font-weight: bold; color: #4a90e2; }
+.admin-block-row .admin-block-title { flex: 1; font-size: 0.85rem; }
+.admin-block-row .admin-block-text { color: #555; font-size: 0.8rem; width: 150px; }
+.admin-block-row .admin-block-btn-delete { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 1rem; padding: 0; width: 20px; text-align: center; }
+.admin-block-row .admin-block-btn-delete:hover { color: #c0392b; }
+
+/* Выбор раздела */
+.admin-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem; }
+.admin-section-header select { padding: 0.4rem; }
+
+/* Статус */
+.auth-note { font-size: 0.85rem; margin-top: 1rem; color: #666; }

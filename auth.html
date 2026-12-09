@@ -186,9 +186,15 @@
             status.textContent = "Регистрация…";
             status.className = "auth-status ok";
 
-            window.Auth.register(email, password).then(function () {
-                showStatus(status, "Аккаунт создан! Перенаправляем…", false);
-                setTimeout(function () { window.location.href = "index.html"; }, 900);
+            window.Auth.register(email, password).then(function (result) {
+                if (result && result.hasSession) {
+                    // Сессия создана сразу (подтверждение email выключено)
+                    showStatus(status, "Аккаунт создан! Перенаправляем…", false);
+                    setTimeout(function () { window.location.href = "index.html"; }, 900);
+                } else {
+                    // Включено подтверждение email — сессия появится после подтверждения
+                    showStatus(status, "Регистрация успешна! Подтвердите email по ссылке из письма, затем войдите.", false);
+                }
             }).catch(function (err) {
                 showStatus(status, err.message || "Ошибка регистрации.", true);
             });

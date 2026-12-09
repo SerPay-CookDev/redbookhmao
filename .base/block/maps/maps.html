@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карты ареалов — Красная книга ХМАО — Югры</title>
+    <link rel="stylesheet" href="maps.css">
+</head>
+<body>
+
+<header class="main_header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Красная книга ХМАО — Югры</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="left_column">
+        <div class="sidebar-block">
+            <div class="sidebar-title">Навигация</div>
+            <ul class="menu">
+                <li><a href="../../index.html" class="menu-link">🏠 Главная</a></li>
+                <li><a href="../animals/animals.html" class="menu-link">Животные</a></li>
+                <li><a href="../plants/plants.html" class="menu-link">Растения</a></li>
+                <li><a href="../fungi/fungi.html" class="menu-link">Грибы</a></li>
+                <li><a href="maps.html" class="menu-link active">Карты ареалов</a></li>
+                <li><a href="../about/about.html" class="menu-link">О книге</a></li>
+                <li><a href="../contacts/contacts.html" class="menu-link">Контакты</a></li>
+                <li><a href="../../auth.html" class="menu-link">🔐 Вход / Регистрация</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-block">
+            <div class="sidebar-title">Разделы</div>
+            <ul class="menu">
+                <li><a href="../mammals/mammals.html" class="menu-link">Млекопитающие</a></li>
+                <li><a href="../birds/birds.html" class="menu-link">Птицы</a></li>
+                <li><a href="../fishes/fishes.html" class="menu-link">Рыбы</a></li>
+                <li><a href="../insects/insects.html" class="menu-link">Насекомые</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="center_column" data-section="maps">
+        <section class="content_main">
+
+            <div class="breadcrumb">
+                <a href="../../index.html">Главная</a> → Карты ареалов
+            </div>
+
+            <h1>Карты ареалов</h1>
+
+            <div class="info-box">
+                🗺️ Карты распространения редких видов животных, растений и грибов
+                на территории Ханты-Мансийского автономного округа — Югры.
+            </div>
+
+            <p>
+                Ареал — это область распространения чего-либо. Так называют часть суши или акватории, где встречается определённый вид.
+            </p>
+            <p>
+                Для каждого вида, занесённого в Красную книгу, составлены карты 
+                ареалов, на которых отмечены известные места обитания и 
+                предполагаемые границы распространения популяций.
+            </p>
+
+            <!-- БЛОК С ПРИМЕРОМ КАРТЫ -->
+            <div class="map-example">
+                <div class="map-title">Пример карты ареала: Западносибирский речной бобр</div>
+                
+                <!-- Векторная карта (SVG) -->
+                <svg viewBox="0 0 600 400" class="svg-map" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Фон карты (светло-зеленый) -->
+                    <rect width="600" height="400" fill="#eaf3ea" rx="8" />
+                    
+                    <!-- Контур округа (условный) -->
+                    <path d="M 80,50 L 520,30 L 550,150 L 450,350 L 150,380 L 50,200 Z" 
+                          fill="#d4ecd4" stroke="#43d143" stroke-width="2" stroke-dasharray="5,5" />
+
+                    <!-- Рекa Обь (синяя линия) -->
+                    <path d="M 150,30 Q 250,150 280,220 T 350,380" 
+                          fill="none" stroke="#68BDEE" stroke-width="8" opacity="0.6" />
+                    <text x="290" y="200" fill="#2f8f2f" font-size="14" font-family="Arial" transform="rotate(30, 290, 200)">р. Обь</text>
+
+                    <!-- Точечные ареалы (черные кружки) -->
+                    <circle cx="200" cy="120" r="6" fill="#333" />
+                    <circle cx="230" cy="140" r="6" fill="#333" />
+                    <circle cx="340" cy="250" r="6" fill="#333" />
+                    <circle cx="390" cy="290" r="6" fill="#333" />
+                    <circle cx="420" cy="280" r="6" fill="#333" />
+
+                    <!-- Исторические данные (пустые кружки) -->
+                    <circle cx="150" cy="250" r="6" fill="none" stroke="#333" stroke-width="2" />
+                    <circle cx="470" cy="180" r="6" fill="none" stroke="#333" stroke-width="2" />
+
+                    <!-- Граница ареала (пунктир) -->
+                    <ellipse cx="320" cy="230" rx="140" ry="90" 
+                             fill="none" stroke="#c0392b" stroke-width="2" stroke-dasharray="8,4" opacity="0.7" />
+                    
+                    <!-- Города -->
+                    <circle cx="280" cy="220" r="4" fill="#B56269" />
+                    <text x="290" y="225" fill="#B56269" font-size="12" font-family="Arial" font-weight="bold">Ханты-Мансийск</text>
+                </svg>
+
+                <div class="map-legend">
+                    <span><strong>Условные обозначения:</strong></span>
+                    <span><span class="legend-dot"></span> — подтверждённые находки</span>
+                    <span><span class="legend-circle"></span> — исторические данные</span>
+                    <span><span class="legend-line"></span> — граница ареала</span>
+                </div>
+            </div>
+
+            <h2 class="content-h2">Как читать карты</h2>
+            <ul class="wiki-list">
+                <li><strong>● (черный кружок)</strong> — подтверждённые находки в последние годы.</li>
+                <li><strong>○ (пустой кружок)</strong> — исторические данные (встречи в прошлом).</li>
+                <li><strong>— (пунктир)</strong> — предполагаемая граница ареала.</li>
+                <li><strong>🔴 (красная зона)</strong> — места, требующие особого контроля.</li>
+            </ul>
+
+            <h2 class="content-h2">Количество видов на картах</h2>
+            <table class="wiki-table">
+                <thead>
+                    <tr>
+                        <th>Группа</th>
+                        <th>Количество видов</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Млекопитающие</td><td>12</td></tr>
+                    <tr><td>Птицы</td><td>18</td></tr>
+                    <tr><td>Рыбы</td><td>7</td></tr>
+                    <tr><td>Насекомые</td><td>9</td></tr>
+                    <tr><td>Растения</td><td>24</td></tr>
+                    <tr><td>Грибы и лишайники</td><td>8</td></tr>
+                </tbody>
+            </table>
+
+            <h2 class="content-h2">Использование карт</h2>
+            <p>
+                Карты используются для планирования хозяйственной деятельности,
+                создания особо охраняемых природных территорий и ведения
+                мониторинга состояния редких видов.
+            </p>
+
+            <p class="page-meta">
+                Последнее обновление: ноябрь 2026 · Источник: Красная книга ХМАО — Югры
+            </p>
+
+        </section>
+    </main>
+
+</div>
+
+<footer class="footer">© Красная книга ХМАО — Югры</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase-config.js"></script>
+<script src="../../js/content.js"></script>
+</body>
+</html>

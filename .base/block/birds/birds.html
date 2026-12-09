@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Птицы — Красная книга ХМАО — Югры</title>
+    <link rel="stylesheet" href="birds.css">
+</head>
+<body>
+
+<header class="main_header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Красная книга ХМАО — Югры</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="left_column">
+        <div class="sidebar-block">
+            <div class="sidebar-title">Навигация</div>
+            <ul class="menu">
+                <li><a href="../../index.html" class="menu-link">🏠 Главная</a></li>
+                <li><a href="../animals/animals.html" class="menu-link">Животные</a></li>
+                <li><a href="../plants/plants.html" class="menu-link">Растения</a></li>
+                <li><a href="../fungi/fungi.html" class="menu-link">Грибы</a></li>
+                <li><a href="../maps/maps.html" class="menu-link">Карты ареалов</a></li>
+                <li><a href="../about/about.html" class="menu-link">О книге</a></li>
+                <li><a href="../contacts/contacts.html" class="menu-link">Контакты</a></li>
+                <li><a href="../../auth.html" class="menu-link">🔐 Вход / Регистрация</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-block">
+            <div class="sidebar-title">Разделы</div>
+            <ul class="menu">
+                <li><a href="../mammals/mammals.html" class="menu-link">Млекопитающие</a></li>
+                <li><a href="birds.html" class="menu-link active">Птицы</a></li>
+                <li><a href="../fishes/fishes.html" class="menu-link">Рыбы</a></li>
+                <li><a href="../insects/insects.html" class="menu-link">Насекомые</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="center_column" data-section="birds">
+        <section class="content_main">
+
+            <div class="breadcrumb">
+                <a href="../../index.html">Главная</a> → Птицы
+            </div>
+
+            <h1>Птицы</h1>
+
+            <div class="info-box">
+                🦅 Охраняемые виды птиц Ханты-Мансийского автономного округа — Югры.
+            </div>
+
+            <p>
+                Водно-болотные угодья округа имеют международное значение для 
+                водоплавающих птиц. Однако весенняя охота, беспокойство в период 
+                гнездования и загрязнение водоемов наносят урон популяциям.
+            </p>
+            <p>
+                В Красную книгу ХМАО — Югры включены как хищные птицы (орланы, 
+                скопы), так и водоплавающие (казарки, гагары) и лесные виды.
+            </p>
+
+            <h2 class="content-h2">Примеры охраняемых видов</h2>
+            <table class="wiki-table">
+                <thead>
+                    <tr>
+                        <th>Вид</th>
+                        <th>Отряд / Семейство</th>
+                        <th>Статус</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Краснозобая казарка</td><td>Гусеобразные</td><td>1 — под угрозой</td></tr>
+                    <tr><td>Орлан-белохвост</td><td>Ястребиные</td><td>3 — редкие</td></tr>
+                    <tr><td>Скопа</td><td>Скопиные</td><td>3 — редкие</td></tr>
+                    <tr><td>Белая сова</td><td>Совиные</td><td>3 — редкие</td></tr>
+                    <tr><td>Стерх (белый журавль)</td><td>Журавлиные</td><td>1 — под угрозой</td></tr>
+                </tbody>
+            </table>
+
+            <h2 class="content-h2">Лимитирующие факторы</h2>
+            <ul class="wiki-list">
+                <li><strong>Беспокойство</strong> — фактор для птиц в период гнездования.</li>
+                <li><strong>Браконьерство и весенняя охота</strong> — сокращение численности водоплавающих.</li>
+                <li><strong>Загрязнение водоемов</strong> — нефтяные разливы губительны для птиц.</li>
+                <li><strong>Вырубка лесов</strong> — уничтожение мест гнездования крупных хищников.</li>
+            </ul>
+
+            <h2 class="content-h2">Меры охраны</h2>
+            <ul class="wiki-list">
+                <li>Организация водно-болотных заказников и памятников природы.</li>
+                <li>Ограничение весенней охоты.</li>
+                <li>Мониторинг популяций и ведение кадастра редких видов.</li>
+                <li>Экологическое просвещение населения.</li>
+            </ul>
+
+            <p class="page-meta">
+                Последнее обновление: ноябрь 2026 · Источник: Красная книга ХМАО — Югры
+            </p>
+
+        </section>
+    </main>
+
+</div>
+
+<footer class="footer">© Красная книга ХМАО — Югры</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../../js/supabase-config.js"></script>
+<script src="../../js/content.js"></script>
+</body>
+</html>

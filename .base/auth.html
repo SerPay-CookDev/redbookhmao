@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и регистрация — Красная книга ХМАО — Югры</title>
+    <link rel="stylesheet" href="style/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<!-- Анимированный фон с листьями -->
+<div class="animated-background">
+    <div class="leaf leaf1"></div>
+    <div class="leaf leaf2"></div>
+    <div class="leaf leaf3"></div>
+    <div class="leaf leaf4"></div>
+    <div class="leaf leaf5"></div>
+</div>
+
+<header class="main_header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">Красная книга ХМАО — Югры</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="left_column">
+        <div class="sidebar-block">
+            <div class="sidebar-title">Навигация</div>
+            <ul class="menu">
+                <li><a href="index.html" class="menu-link">🏠 Главная</a></li>
+                <li><a href="block/animals/animals.html" class="menu-link">Животные</a></li>
+                <li><a href="block/plants/plants.html" class="menu-link">Растения</a></li>
+                <li><a href="block/fungi/fungi.html" class="menu-link">Грибы</a></li>
+                <li><a href="block/maps/maps.html" class="menu-link">Карты ареалов</a></li>
+                <li><a href="block/about/about.html" class="menu-link">О книге</a></li>
+                <li><a href="block/contacts/contacts.html" class="menu-link">Контакты</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-block">
+            <div class="sidebar-title">Разделы</div>
+            <ul class="menu">
+                <li><a href="block/mammals/mammals.html" class="menu-link">Млекопитающие</a></li>
+                <li><a href="block/birds/birds.html" class="menu-link">Птицы</a></li>
+                <li><a href="block/fishes/fishes.html" class="menu-link">Рыбы</a></li>
+                <li><a href="block/insects/insects.html" class="menu-link">Насекомые</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="center_column">
+        <section class="content_main">
+
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a> → Вход и регистрация
+            </div>
+
+            <h1>Вход и регистрация</h1>
+
+            <div class="info-box">
+                🔐 Войдите в аккаунт или зарегистрируйтесь по email и паролю,
+                чтобы сохранять избранные виды и заметки.
+            </div>
+
+            <!-- Переключатель вкладок: Вход / Регистрация -->
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-tab="login" id="tab-login">Вход</button>
+                <button type="button" class="auth-tab" data-tab="register" id="tab-register">Регистрация</button>
+            </div>
+
+            <!-- ФОРМА ВХОДА -->
+            <form id="login-form" class="auth-form">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+                <label for="login-password">Пароль</label>
+                <input type="password" id="login-password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+
+                <div class="auth-status" id="login-status" style="display:none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-full">Войти</button>
+            </form>
+
+            <!-- ФОРМА РЕГИСТРАЦИИ -->
+            <form id="register-form" class="auth-form" style="display:none;">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+                <label for="reg-password">Пароль</label>
+                <input type="password" id="reg-password" name="password" placeholder="Минимум 6 символов" autocomplete="new-password" required>
+
+                <label for="reg-password2">Повторите пароль</label>
+                <input type="password" id="reg-password2" name="password2" placeholder="Ещё раз" autocomplete="new-password" required>
+
+                <div class="auth-status" id="register-status" style="display:none;"></div>
+
+                <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+            </form>
+
+            <!-- Примечание о режиме заглушки -->
+            <p class="auth-note" id="auth-note">
+                ⚙️ Внимание: интеграция с Supabase пока не настроена (ключи-заглушки).
+                Сейчас аккаунты временно хранятся в браузере (localStorage).
+                После подстановки реальных ключей данные будут храниться в Supabase.
+            </p>
+
+        </section>
+    </main>
+
+    <aside class="right_column">
+        <div class="sidebar-block info-widget">
+            <div class="sidebar-title">💡 Это интересно</div>
+            <div class="widget-content">
+                <p><strong>Западносибирский бобр</strong> — символ заповедника «Малая Сосьва». Благодаря охране его численность удалось восстановить!</p>
+                <hr>
+                <p><strong>Краснозобая казарка</strong> — редкая птица, которая гнездится только в России. В ХМАО она находится под угрозой исчезновения.</p>
+            </div>
+        </div>
+    </aside>
+
+</div>
+
+<footer class="footer">© Красная книга ХМАО — Югры</footer>
+
+<!-- Supabase CDN (используется, когда настроены реальные ключи) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Конфиг Supabase (заглушки) -->
+<script src="js/supabase-config.js"></script>
+<!-- Модуль авторизации -->
+<script src="js/auth.js"></script>
+
+<script>
+    // --- Логика страницы входа/регистрации ---
+    (function () {
+        var tabLogin = document.getElementById("tab-login");
+        var tabRegister = document.getElementById("tab-register");
+        var loginForm = document.getElementById("login-form");
+        var registerForm = document.getElementById("register-form");
+
+        function switchTab(name) {
+            var isLogin = name === "login";
+            tabLogin.classList.toggle("active", isLogin);
+            tabRegister.classList.toggle("active", !isLogin);
+            loginForm.style.display = isLogin ? "block" : "none";
+            registerForm.style.display = isLogin ? "none" : "block";
+        }
+
+        tabLogin.addEventListener("click", function () { switchTab("login"); });
+        tabRegister.addEventListener("click", function () { switchTab("register"); });
+
+        // Вход
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var status = document.getElementById("login-status");
+            var email = document.getElementById("login-email").value;
+            var password = document.getElementById("login-password").value;
+
+            status.style.display = "block";
+            status.textContent = "Вход…";
+            status.className = "auth-status ok";
+
+            window.Auth.login(email, password).then(function () {
+                showStatus(status, "Вы вошли! Перенаправляем…", false);
+                setTimeout(function () { window.location.href = "index.html"; }, 900);
+            }).catch(function (err) {
+                showStatus(status, err.message || "Ошибка входа.", true);
+            });
+        });
+
+        // Регистрация
+        registerForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var status = document.getElementById("register-status");
+            var email = document.getElementById("reg-email").value;
+            var password = document.getElementById("reg-password").value;
+            var password2 = document.getElementById("reg-password2").value;
+
+            if (password !== password2) {
+                showStatus(status, "Пароли не совпадают.", true);
+                return;
+            }
+
+            status.style.display = "block";
+            status.textContent = "Регистрация…";
+            status.className = "auth-status ok";
+
+            window.Auth.register(email, password).then(function (result) {
+                if (result && result.hasSession) {
+                    // Сессия создана сразу (подтверждение email выключено)
+                    showStatus(status, "Аккаунт создан! Перенаправляем…", false);
+                    setTimeout(function () { window.location.href = "index.html"; }, 900);
+                } else {
+                    // Включено подтверждение email — сессия появится после подтверждения
+                    showStatus(status, "Регистрация успешна! Подтвердите email по ссылке из письма, затем войдите.", false);
+                }
+            }).catch(function (err) {
+                showStatus(status, err.message || "Ошибка регистрации.", true);
+            });
+        });
+
+        function showStatus(el, message, isError) {
+            el.textContent = message;
+            el.className = "auth-status " + (isError ? "error" : "ok");
+            el.style.display = "block";
+        }
+
+        // Показываем примечание о режиме заглушки
+        var note = document.getElementById("auth-note");
+        if (window.SUPABASE_CONFIG && window.SUPABASE_CONFIG.configured) {
+            note.style.display = "none";
+        }
+    })();
+</script>
+</body>
+</html>

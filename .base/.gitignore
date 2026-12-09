@@ -1,0 +1,6 @@
+# Внутренние служебные файлы инструмента
+.polydev/
+node_modules/
+*.log
+.DS_Store
+.vercel
