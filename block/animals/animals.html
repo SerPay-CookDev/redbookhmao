@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Животные — Красная книга ХМАО — Югры</title>
+    <link rel="stylesheet" href="animals.css">
+</head>
+<body>
+
+<header class="main_header">
+    <div class="header-inner">
+        <a href="../../index.html" class="logo">Красная книга ХМАО — Югры</a>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="left_column">
+        <div class="sidebar-block">
+            <div class="sidebar-title">Навигация</div>
+            <ul class="menu">
+                <!-- ../../ ведет на 2 уровня вверх к главной -->
+                <li><a href="../../index.html" class="menu-link">🏠 Главная</a></li>
+                <li><a href="animals.html" class="menu-link active">Животные</a></li>
+                <li><a href="../plants/plants.html" class="menu-link">Растения</a></li>
+                <li><a href="../fungi/fungi.html" class="menu-link">Грибы</a></li>
+                <li><a href="../maps/maps.html" class="menu-link">Карты ареалов</a></li>
+                <li><a href="../about/about.html" class="menu-link">О книге</a></li>
+                <li><a href="../contacts/contacts.html" class="menu-link">Контакты</a></li>
+                <li><a href="../../auth.html" class="menu-link">🔐 Вход / Регистрация</a></li>
+            </ul>
+        </div>
+        <div class="sidebar-block">
+            <div class="sidebar-title">Разделы</div>
+            <ul class="menu">
+                <li><a href="../mammals/mammals.html" class="menu-link">Млекопитающие</a></li>
+                <li><a href="../birds/birds.html" class="menu-link">Птицы</a></li>
+                <li><a href="../fishes/fishes.html" class="menu-link">Рыбы</a></li>
+                <li><a href="../insects/insects.html" class="menu-link">Насекомые</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <main class="center_column">
+        <section class="content_main">
+
+            <div class="breadcrumb">
+                <a href="../../index.html">Главная</a> → Животные
+            </div>
+
+            <h1>Животные</h1>
+
+            <div class="info-box">
+                🐾 В этом разделе собраны сведения о редких и исчезающих видах
+                животных Ханты-Мансийского автономного округа — Югры,
+                включённых в региональную Красную книгу.
+            </div>
+
+            <p>
+                Животный мир округа разнообразен благодаря сочетанию тайги,
+                болот, пойм крупных рек (Обь, Иртыш) и предгорий Урала.
+                Однако хозяйственное освоение территории, нефтегазовая
+                промышленность и изменение климата приводят к сокращению
+                численности ряда видов.
+            </p>
+            <p>
+                Для каждого вида в Красной книге указан статус редкости,
+                распространение, лимитирующие факторы и необходимые меры охраны.
+            </p>
+
+            <h2 class="content-h2">Статусы редкости</h2>
+            <table class="wiki-table">
+                <thead>
+                    <tr><th>Категория</th><th>Значение</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><span class="badge badge-0">0</span></td><td>Вероятно исчезнувшие</td></tr>
+                    <tr><td><span class="badge badge-1">1</span></td><td>Находящиеся под угрозой исчезновения</td></tr>
+                    <tr><td><span class="badge badge-2">2</span></td><td>Сокращающиеся в численности</td></tr>
+                    <tr><td><span class="badge badge-3">3</span></td><td>Редкие</td></tr>
+                    <tr><td><span class="badge badge-4">4</span></td><td>Неопределённые по статусу</td></tr>
+                    <tr><td><span class="badge badge-5">5</span></td><td>Восстанавливаемые</td></tr>
+                </tbody>
+            </table>
+
+            <h2 class="content-h2">Примеры охраняемых видов</h2>
+            <table class="wiki-table">
+                <thead>
+                    <tr><th>Вид</th><th>Группа</th><th>Статус</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Западносибирский речной бобр</td><td>Млекопитающие</td><td>3 — редкие</td></tr>
+                    <tr><td>Северный олень (лесной подвид)</td><td>Млекопитающие</td><td>2 — сокращающиеся</td></tr>
+                    <tr><td>Орлан-белохвост</td><td>Птицы</td><td>3 — редкие</td></tr>
+                    <tr><td>Сибирский осётр</td><td>Рыбы</td><td>1 — под угрозой</td></tr>
+                    <tr><td>Таймень</td><td>Рыбы</td><td>2 — сокращающиеся</td></tr>
+                    <tr><td>Шмель Шренка</td><td>Насекомые</td><td>3 — редкие</td></tr>
+                </tbody>
+            </table>
+
+            <h2 class="content-h2">Лимитирующие факторы</h2>
+            <ul class="wiki-list">
+                <li><strong>Разрушение местообитаний</strong> — вырубка лесов, осушение болот.</li>
+                <li><strong>Промысел и браконьерство</strong>.</li>
+                <li><strong>Загрязнение</strong> — нефтяные разливы, сточные воды.</li>
+            </ul>
+
+            <p class="page-meta">
+                Последнее обновление: ноябрь 2026 · Источник: Красная книга ХМАО — Югры
+            </p>
+
+        </section>
+    </main>
+
+</div>
+
+<footer class="footer">© Красная книга ХМАО — Югры</footer>
+</body>
+</html>

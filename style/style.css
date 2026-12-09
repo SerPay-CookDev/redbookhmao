@@ -1,0 +1,453 @@
+/* ============================================================
+   1. БАЗОВЫЕ СТИЛИ
+   ============================================================ */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #333;
+    background: #f4f6f4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #2f8f2f;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   2. АНИМИРОВАННЫЙ ФОН С ЛИСТЬЯМИ
+   ============================================================ */
+.animated-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    overflow: hidden;
+    background: url('https://avatars.mds.yandex.net/i?id=6a78c25cca7071d283cfbd3a99a5858e_l-4965078-images-thumbs&n=13') center/cover no-repeat;
+}
+
+.leaf {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    animation: floatLeaf 20s infinite ease-in-out alternate;
+}
+
+.leaf1 {
+    width: 400px; height: 400px;
+    top: -10%; left: -10%;
+    background: rgba(67, 209, 67, 0.2);
+    animation-duration: 18s;
+}
+
+.leaf2 {
+    width: 500px; height: 500px;
+    bottom: -20%; right: -10%;
+    background: rgba(127, 189, 110, 0.25);
+    animation-duration: 25s;
+    animation-delay: -5s;
+}
+
+.leaf3 {
+    width: 300px; height: 300px;
+    top: 40%; left: 30%;
+    background: rgba(200, 220, 100, 0.15);
+    animation-duration: 15s;
+    animation-delay: -10s;
+}
+
+.leaf4 {
+    width: 350px; height: 350px;
+    top: 10%; right: 20%;
+    background: rgba(67, 209, 67, 0.15);
+    animation-duration: 22s;
+    animation-delay: -8s;
+}
+
+.leaf5 {
+    width: 450px; height: 450px;
+    bottom: 10%; left: 10%;
+    background: rgba(100, 180, 100, 0.2);
+    animation-duration: 20s;
+    animation-delay: -15s;
+}
+
+@keyframes floatLeaf {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    33% { transform: translate(50px, -30px) rotate(10deg) scale(1.05); }
+    66% { transform: translate(-20px, 40px) rotate(-10deg) scale(0.95); }
+    100% { transform: translate(30px, -50px) rotate(5deg) scale(1.1); }
+}
+
+/* ============================================================
+   3. ШАПКА САЙТА
+   ============================================================ */
+.main_header {
+    width: 100%;
+    min-height: 100px;
+    background: url(https://i.pinimg.com/originals/47/7f/ad/477fada8a49aac1ba5296ad55901f13f.jpg) center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.header-inner {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 12px 24px;
+    border-radius: 8px;
+}
+
+.logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.logo:hover {
+    text-decoration: none;
+    color: #e6ffe6;
+}
+
+/* ============================================================
+   4. СЕТКА СТРАНИЦЫ (3 КОЛОНКИ)
+   ============================================================ */
+.layout {
+    display: flex;
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px;
+}
+
+.left_column {
+    flex: 0 0 220px;
+    position: sticky;
+    top: 16px;
+    align-self: flex-start;
+}
+
+.center_column {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.right_column {
+    flex: 0 0 280px;
+    position: sticky;
+    top: 16px;
+    align-self: flex-start;
+}
+
+/* ============================================================
+   5. ЛЕВОЕ МЕНЮ
+   ============================================================ */
+.sidebar-block {
+    margin-bottom: 16px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-title {
+    background: #43d143;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    padding: 10px;
+    font-size: 15px;
+}
+
+.menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    border-top: 1px solid #e6e6e6;
+}
+
+.menu li:first-child {
+    border-top: none;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px 14px;
+    color: #2b5d2b;
+    font-size: 14px;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    border-left: 3px solid transparent;
+}
+
+.menu-link:hover,
+.menu-link.active {
+    background: #eef9ee;
+    color: #1f7a1f;
+    border-left-color: #43d143;
+    text-decoration: none;
+}
+
+/* ============================================================
+   6. ПРАВАЯ КОЛОНКА (ВИДЖЕТ С ФАКТАМИ)
+   ============================================================ */
+.info-widget {
+    background: #fff;
+    border: 1px solid #d4ecd4;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.info-widget .sidebar-title {
+    background: #eef9ee;
+    color: #1f7a1f;
+    border-bottom: 1px solid #d4ecd4;
+    border-radius: 8px 8px 0 0;
+}
+
+.widget-content {
+    padding: 16px;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.6;
+}
+
+.widget-content p {
+    margin: 0;
+}
+
+.widget-content hr {
+    border: none;
+    border-top: 1px dashed #d4ecd4;
+    margin: 12px 0;
+}
+
+/* ============================================================
+   7. ЦЕНТР: КОНТЕНТ
+   ============================================================ */
+.content_main {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px 28px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.main-text {
+    margin: 0 0 6px;
+    font-size: 26px;
+    color: #A7A7A7;
+}
+
+.main-text2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: #44515A;
+}
+
+.slide {
+    display: flex;
+    gap: 20px;
+    background: #F9F9F9;
+    border-radius: 8px;
+    padding: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.slide-text {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.slide-image {
+    flex: 1 1 300px;
+    min-width: 0;
+}
+
+.slide-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.slide-text p {
+    margin: 0 0 16px;
+    color: #555;
+    line-height: 1.55;
+    font-size: 15px;
+}
+
+.content-h2 {
+    margin: 28px 0 12px;
+    padding-bottom: 6px;
+    font-size: 21px;
+    color: #2f8f2f;
+    border-bottom: 1px solid #e2e2e2;
+    font-weight: 600;
+}
+
+.wiki-list {
+    margin: 0 0 18px;
+    padding-left: 24px;
+    line-height: 1.7;
+    color: #444;
+}
+
+.wiki-list li {
+    margin-bottom: 6px;
+}
+
+.wiki-list li::marker {
+    color: #43d143;
+    font-weight: bold;
+}
+
+/* ============================================================
+   8. НОВЫЕ БЛОКИ НА ГЛАВНОЙ (ЦИФРЫ И КАРТОЧКИ)
+   ============================================================ */
+.facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.fact-card {
+    background: #f1faf1;
+    border: 1px solid #d4ecd4;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.fact-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #1f7a1f;
+    margin-bottom: 6px;
+    line-height: 1;
+}
+
+.fact-text {
+    font-size: 13px;
+    color: #555;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.category-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(67, 209, 67, 0.15);
+    text-decoration: none;
+}
+
+.category-icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.category-card h3 {
+    margin: 0 0 8px;
+    color: #1f7a1f;
+    font-size: 18px;
+}
+
+.category-card p {
+    margin: 0;
+    color: #666;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   9. ПОДВАЛ
+   ============================================================ */
+.footer {
+    width: 100%;
+    padding: 20px;
+    background: #43d143;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ============================================================
+   10. АДАПТИВНОСТЬ
+   ============================================================ */
+@media (max-width: 1100px) {
+    .right_column {
+        display: none; /* Скрываем правую колонку на планшетах */
+    }
+}
+
+@media (max-width: 900px) {
+    .layout {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .left_column {
+        flex: 0 0 auto;
+        width: 100%;
+        position: static;
+    }
+
+    .slide {
+        flex-direction: column;
+    }
+
+    .facts-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-text {
+        font-size: 22px;
+    }
+
+    .main-text2 {
+        font-size: 18px;
+    }
+}

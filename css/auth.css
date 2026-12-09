@@ -1,0 +1,131 @@
+/* ============================================================
+   auth.css — стили страницы входа/регистрации и виджета
+   ============================================================ */
+
+/* --- Переключатель вкладок --- */
+.auth-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 18px 0;
+    background: #eef9ee;
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #2b5d2b;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.auth-tab:hover {
+    background: #d9f0d9;
+}
+
+.auth-tab.active {
+    background: #43d143;
+    color: #fff;
+}
+
+/* --- Формы --- */
+.auth-form {
+    max-width: 420px;
+    background: #fafcfa;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    margin-bottom: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: #43d143;
+    box-shadow: 0 0 0 2px rgba(67, 209, 67, 0.2);
+}
+
+/* --- Статус-сообщения --- */
+.auth-status {
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    margin-bottom: 14px;
+}
+
+.auth-status.ok {
+    background: #eaf9ea;
+    color: #1f7a1f;
+    border: 1px solid #c8ecc8;
+}
+
+.auth-status.error {
+    background: #fdecea;
+    color: #c0392b;
+    border: 1px solid #f5c6c0;
+}
+
+.auth-note {
+    font-size: 13px;
+    color: #888;
+    background: #f7f7f7;
+    border: 1px dashed #ddd;
+    border-radius: 6px;
+    padding: 10px 14px;
+    line-height: 1.5;
+}
+
+/* --- Виджет входа в правой колонке --- */
+.auth-user,
+.auth-guest {
+    padding: 14px;
+}
+
+.auth-user-email {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f7a1f;
+    margin-bottom: 12px;
+    word-break: break-all;
+}
+
+.auth-hint {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 500px) {
+    .auth-form {
+        padding: 16px;
+    }
+}
